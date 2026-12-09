@@ -497,6 +497,7 @@
 #heroSection.has-gsap-hero .hero-portal-overlay,
 #heroSection.has-gsap-hero .home-hero-header,
 #heroSection.has-gsap-hero .home-hero-bottom,
+#heroSection.has-gsap-hero .home-hero-alliances--mobile,
 #heroSection.has-gsap-hero .hero-manifest-pill,
 #heroSection.has-gsap-hero .hero-manifest-line,
 #heroSection.has-gsap-hero .hero-manifest-sub {
@@ -698,6 +699,11 @@
     animation: heroChromeFadeIn 0.75s cubic-bezier(0.16, 1, 0.3, 1) 8.8s both;
   }
 
+  #heroSection:not(.has-gsap-hero) .home-hero-alliances--mobile {
+    opacity: 0;
+    animation: heroElementRiseIn 0.65s cubic-bezier(0.16, 1, 0.3, 1) 8.9s both;
+  }
+
   #heroSection:not(.has-gsap-hero) .hero-manifest-pill {
     opacity: 0;
     animation: heroElementRiseIn 0.65s cubic-bezier(0.16, 1, 0.3, 1) 9.0s both;
@@ -743,6 +749,7 @@
 
 #heroSection.is-hero-settled .home-hero-header,
 #heroSection.is-hero-settled .home-hero-bottom,
+#heroSection.is-hero-settled .home-hero-alliances--mobile,
 #heroSection.is-hero-settled .hero-manifest-pill,
 #heroSection.is-hero-settled .hero-manifest-line,
 #heroSection.is-hero-settled .hero-manifest-sub {
@@ -776,6 +783,7 @@
 
   #heroSection .home-hero-header,
   #heroSection .home-hero-bottom,
+  #heroSection .home-hero-alliances--mobile,
   #heroSection .hero-manifest-pill,
   #heroSection .hero-manifest-line,
   #heroSection .hero-manifest-sub {

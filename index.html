@@ -32,7 +32,7 @@
   <!-- TASA Orbiter Font (Architectural Geometric Sans from composites.archi) -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/tasa-orbiter/index.css">
   <link rel="stylesheet" href="css/cinematic-menu.css?v=20261004_v26">
-  <link rel="stylesheet" href="css/home-hero-wings.css?v=20261209_alliances">
+  <link rel="stylesheet" href="css/home-hero-wings.css?v=20261209_alliances_mob">
   <link rel="stylesheet" href="css/why-choose-interactive.css?v=20261109_celestial_anim">
   <link rel="stylesheet" href="css/challenges-solutions.css?v=20261103_v6">
   <link rel="stylesheet" href="css/enterprise-solutions-trionn.css?v=20261027_trionn_v13">
@@ -442,6 +442,10 @@
       object-fit: contain !important;
     }
 
+    .home-hero-alliances.home-hero-alliances--mobile {
+      display: none !important;
+    }
+
     .home-hero-contact-btn {
       display: inline-flex !important;
       align-items: center !important;
@@ -478,29 +482,31 @@
     @media (max-width: 640px) {
       .home-hero-header {
         padding: 16px 16px !important;
-        align-items: flex-start !important;
       }
       .home-hero-logo {
         height: 28px !important;
       }
       .home-hero-actions {
-        flex-direction: column-reverse !important;
-        align-items: flex-end !important;
-        gap: 8px !important;
+        gap: 6px !important;
       }
       .home-hero-nav-controls {
         gap: 6px !important;
       }
-      .home-hero-alliances {
-        padding: 3px 5px 3px 12px !important;
-        font-size: 0.82rem !important;
-        gap: 8px !important;
+      .home-hero-header .home-hero-alliances {
+        display: none !important;
       }
-      .home-hero-alliance-badge {
-        padding: 2px 8px !important;
+      .home-hero-alliances.home-hero-alliances--mobile {
+        display: inline-flex !important;
+        padding: 4px 6px 4px 14px !important;
+        font-size: 0.86rem !important;
+        gap: 10px !important;
+        margin-bottom: 2px !important;
       }
-      .home-hero-alliance-logo {
-        height: 32px !important;
+      .home-hero-alliances.home-hero-alliances--mobile .home-hero-alliance-badge {
+        padding: 3px 9px !important;
+      }
+      .home-hero-alliances.home-hero-alliances--mobile .home-hero-alliance-logo {
+        height: 36px !important;
       }
       .home-hero-contact-btn {
         padding: 7px 12px !important;
@@ -1442,6 +1448,12 @@
       <!-- Step 3: Framed Container Layout (Matching hero-image.png Reference Structure) -->
       <div class="hero-wings-stage" id="heroWingsStage">
         <div class="hero-act hero-act-manifest" id="heroManifestAct">
+          <div class="home-hero-alliances home-hero-alliances--mobile">
+            <span class="home-hero-alliances-label">Our Alliances :</span>
+            <span class="home-hero-alliance-badge">
+              <img src="assets/images/zoho-alliance-logo.png?v=20261209_alliances_v2" alt="Zoho" width="330" height="150" loading="eager" decoding="async" class="home-hero-alliance-logo">
+            </span>
+          </div>
           <div class="hero-manifest-pill">
             <span>30+ Years Experience | Certified Experts</span>
           </div>
