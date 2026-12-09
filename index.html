@@ -32,7 +32,7 @@
   <!-- TASA Orbiter Font (Architectural Geometric Sans from composites.archi) -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/tasa-orbiter/index.css">
   <link rel="stylesheet" href="css/cinematic-menu.css?v=20261004_v26">
-  <link rel="stylesheet" href="css/home-hero-wings.css?v=20261209_partner_id">
+  <link rel="stylesheet" href="css/home-hero-wings.css?v=20261209_alliances">
   <link rel="stylesheet" href="css/why-choose-interactive.css?v=20261109_celestial_anim">
   <link rel="stylesheet" href="css/challenges-solutions.css?v=20261103_v6">
   <link rel="stylesheet" href="css/enterprise-solutions-trionn.css?v=20261027_trionn_v13">
@@ -404,24 +404,42 @@
       flex-shrink: 0 !important;
     }
 
-    .home-hero-partner-id {
+    .home-hero-alliances {
       display: inline-flex !important;
       align-items: center !important;
-      gap: 5px !important;
-      padding: 9px 16px !important;
+      gap: 10px !important;
+      padding: 4px 5px 4px 14px !important;
       border-radius: 9999px !important;
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important;
-      font-size: clamp(0.75rem, 0.68rem + 0.2vw, 0.86rem) !important;
+      font-size: clamp(0.75rem, 0.68rem + 0.2vw, 0.85rem) !important;
       font-weight: 500 !important;
-      letter-spacing: 0.02em !important;
+      letter-spacing: 0.015em !important;
       line-height: 1.2 !important;
       white-space: nowrap !important;
       flex-shrink: 0 !important;
     }
 
-    .home-hero-partner-code {
-      font-weight: 700 !important;
-      letter-spacing: 0.04em !important;
+    .home-hero-alliances-label {
+      font-weight: 600 !important;
+      white-space: nowrap !important;
+    }
+
+    .home-hero-alliance-badge {
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      background: #FFFFFF !important;
+      border-radius: 9999px !important;
+      padding: 2px 7px !important;
+      flex-shrink: 0 !important;
+      line-height: 0 !important;
+    }
+
+    .home-hero-alliance-logo {
+      display: block !important;
+      height: 26px !important;
+      width: auto !important;
+      object-fit: contain !important;
     }
 
     .home-hero-contact-btn {
@@ -473,10 +491,16 @@
       .home-hero-nav-controls {
         gap: 6px !important;
       }
-      .home-hero-partner-id {
-        padding: 5px 11px !important;
+      .home-hero-alliances {
+        padding: 3px 4px 3px 10px !important;
         font-size: 0.7rem !important;
-        gap: 4px !important;
+        gap: 7px !important;
+      }
+      .home-hero-alliance-badge {
+        padding: 1px 5px !important;
+      }
+      .home-hero-alliance-logo {
+        height: 20px !important;
       }
       .home-hero-contact-btn {
         padding: 7px 12px !important;
@@ -1388,8 +1412,13 @@
         </a>
 
         <div class="home-hero-actions">
-          <!-- Partner ID Badge -->
-          <span class="home-hero-partner-id">Zoho Partner Id: <strong class="home-hero-partner-code">PI1521758</strong></span>
+          <!-- Our Alliances Badge -->
+          <div class="home-hero-alliances">
+            <span class="home-hero-alliances-label">Our Alliances :</span>
+            <span class="home-hero-alliance-badge">
+              <img src="assets/images/zoho-alliance-logo.png?v=20261209_alliances" alt="Zoho" width="398" height="180" loading="eager" decoding="async" class="home-hero-alliance-logo">
+            </span>
+          </div>
 
           <div class="home-hero-nav-controls">
             <!-- Contact CTA Pill Button -->
