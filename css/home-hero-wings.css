@@ -289,6 +289,19 @@
   box-shadow: 0 10px 28px rgba(255, 255, 255, 0.16) !important;
 }
 
+#heroSection .home-hero-partner-id {
+  background: rgba(18, 20, 26, 0.62) !important;
+  border: 1px solid rgba(255, 255, 255, 0.26) !important;
+  color: rgba(248, 250, 252, 0.9) !important;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45) !important;
+  backdrop-filter: blur(12px) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
+}
+
+#heroSection .home-hero-partner-code {
+  color: #FFFFFF !important;
+}
+
 #heroSection .home-hero-actions .nav-sound-control,
 #heroSection .home-hero-menu-btn,
 #heroSection .home-hero-scroll-btn {

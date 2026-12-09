@@ -32,7 +32,7 @@
   <!-- TASA Orbiter Font (Architectural Geometric Sans from composites.archi) -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/tasa-orbiter/index.css">
   <link rel="stylesheet" href="css/cinematic-menu.css?v=20261004_v26">
-  <link rel="stylesheet" href="css/home-hero-wings.css?v=20261117_hero_timing_v2">
+  <link rel="stylesheet" href="css/home-hero-wings.css?v=20261209_partner_id">
   <link rel="stylesheet" href="css/why-choose-interactive.css?v=20261109_celestial_anim">
   <link rel="stylesheet" href="css/challenges-solutions.css?v=20261103_v6">
   <link rel="stylesheet" href="css/enterprise-solutions-trionn.css?v=20261027_trionn_v13">
@@ -397,6 +397,33 @@
       flex-shrink: 0 !important;
     }
 
+    .home-hero-nav-controls {
+      display: inline-flex !important;
+      align-items: center !important;
+      gap: clamp(10px, 1.8vw, 20px) !important;
+      flex-shrink: 0 !important;
+    }
+
+    .home-hero-partner-id {
+      display: inline-flex !important;
+      align-items: center !important;
+      gap: 5px !important;
+      padding: 9px 16px !important;
+      border-radius: 9999px !important;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important;
+      font-size: clamp(0.75rem, 0.68rem + 0.2vw, 0.86rem) !important;
+      font-weight: 500 !important;
+      letter-spacing: 0.02em !important;
+      line-height: 1.2 !important;
+      white-space: nowrap !important;
+      flex-shrink: 0 !important;
+    }
+
+    .home-hero-partner-code {
+      font-weight: 700 !important;
+      letter-spacing: 0.04em !important;
+    }
+
     .home-hero-contact-btn {
       display: inline-flex !important;
       align-items: center !important;
@@ -433,12 +460,23 @@
     @media (max-width: 640px) {
       .home-hero-header {
         padding: 16px 16px !important;
+        align-items: flex-start !important;
       }
       .home-hero-logo {
         height: 28px !important;
       }
       .home-hero-actions {
+        flex-direction: column-reverse !important;
+        align-items: flex-end !important;
+        gap: 8px !important;
+      }
+      .home-hero-nav-controls {
         gap: 6px !important;
+      }
+      .home-hero-partner-id {
+        padding: 5px 11px !important;
+        font-size: 0.7rem !important;
+        gap: 4px !important;
       }
       .home-hero-contact-btn {
         padding: 7px 12px !important;
@@ -1350,20 +1388,25 @@
         </a>
 
         <div class="home-hero-actions">
-          <!-- Contact CTA Pill Button -->
-          <a href="pages/contact.html" class="home-hero-contact-btn">
-            <span>LET'S TALK</span>
-            <span class="home-hero-arrow" aria-hidden="true">↗</span>
-          </a>
+          <!-- Partner ID Badge -->
+          <span class="home-hero-partner-id">Partner Id: <strong class="home-hero-partner-code">PI1521758</strong></span>
 
-          <!-- Cinematic Menu Trigger -->
-          <button type="button" class="home-hero-menu-btn" id="cinematicMenuOpenBtn" aria-label="Open Navigation Menu">
-            <span class="home-menu-icon">
-              <span class="home-menu-bar"></span>
-              <span class="home-menu-bar"></span>
-              <span class="home-menu-bar"></span>
-            </span>
-          </button>
+          <div class="home-hero-nav-controls">
+            <!-- Contact CTA Pill Button -->
+            <a href="pages/contact.html" class="home-hero-contact-btn">
+              <span>LET'S TALK</span>
+              <span class="home-hero-arrow" aria-hidden="true">↗</span>
+            </a>
+
+            <!-- Cinematic Menu Trigger -->
+            <button type="button" class="home-hero-menu-btn" id="cinematicMenuOpenBtn" aria-label="Open Navigation Menu">
+              <span class="home-menu-icon">
+                <span class="home-menu-bar"></span>
+                <span class="home-menu-bar"></span>
+                <span class="home-menu-bar"></span>
+              </span>
+            </button>
+          </div>
         </div>
       </header>
 
