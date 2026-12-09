@@ -69,9 +69,73 @@
     updateNavState();
   }
 
-  if (document.body) {
+  function initChatCloseButton() {
+    function attachCloseBtn() {
+      const chatWrap = document.getElementById('zsiq_chat_wrap');
+      if (!chatWrap) return false;
+      if (document.getElementById('digiolicChatCloseBtn')) return true;
+
+      const closeBtn = document.createElement('button');
+      closeBtn.type = 'button';
+      closeBtn.id = 'digiolicChatCloseBtn';
+      closeBtn.className = 'digiolic-chat-close-btn';
+      closeBtn.setAttribute('aria-label', 'Close chatbot');
+      closeBtn.setAttribute('title', 'Close');
+      closeBtn.innerHTML =
+        '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+        '<line x1="18" y1="6" x2="6" y2="18"></line>' +
+        '<line x1="6" y1="6" x2="18" y2="18"></line>' +
+        '</svg>';
+
+      closeBtn.addEventListener('click', function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        try {
+          if (window.$zoho && window.$zoho.salesiq && window.$zoho.salesiq.floatwindow && typeof window.$zoho.salesiq.floatwindow.visible === 'function') {
+            window.$zoho.salesiq.floatwindow.visible('hide');
+          }
+        } catch (err) {}
+        try {
+          const zohoClose = document.getElementById('zs_fl_close');
+          if (zohoClose && chatWrap.classList.contains('chat-iframe-open')) {
+            zohoClose.click();
+          }
+        } catch (err) {}
+      });
+
+      chatWrap.appendChild(closeBtn);
+      return true;
+    }
+
+    if (attachCloseBtn()) return;
+
+    let attempts = 0;
+    const poll = setInterval(function () {
+      attempts++;
+      if (attachCloseBtn() || attempts >= 60) {
+        clearInterval(poll);
+      }
+    }, 350);
+
+    if (typeof MutationObserver !== 'undefined' && document.body) {
+      const obs = new MutationObserver(function () {
+        if (attachCloseBtn()) {
+          obs.disconnect();
+          clearInterval(poll);
+        }
+      });
+      obs.observe(document.body, { childList: true });
+    }
+  }
+
+  function bootstrap() {
     initNav();
+    initChatCloseButton();
+  }
+
+  if (document.body) {
+    bootstrap();
   } else {
-    document.addEventListener('DOMContentLoaded', initNav);
+    document.addEventListener('DOMContentLoaded', bootstrap);
   }
 })();

@@ -1715,10 +1715,56 @@ div.zsiq-float {
   pointer-events: auto !important;
 }
 
-/* Hide floating launcher when chat window is open */
+/* Hide floating launcher and scroll nav when chat window is open */
 body:has(#zsiq_chat_wrap.chat-iframe-open) #zsiq_float,
 #zsiq_chat_wrap.chat-iframe-open ~ #zsiq_float {
   display: none !important;
+}
+
+body:has(#zsiq_chat_wrap.chat-iframe-open) #floatingScrollNav {
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+/* Custom Top-Right Cross Button for Open SalesIQ Chat Window (Desktop & Mobile) */
+#zsiq_chat_wrap .digiolic-chat-close-btn {
+  display: none !important;
+  position: absolute !important;
+  top: 12px !important;
+  right: 12px !important;
+  width: 32px !important;
+  height: 32px !important;
+  border-radius: 50% !important;
+  background: rgba(255, 255, 255, 0.16) !important;
+  border: 1px solid rgba(255, 255, 255, 0.3) !important;
+  color: #FFFFFF !important;
+  align-items: center !important;
+  justify-content: center !important;
+  cursor: pointer !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  z-index: 2147483647 !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18) !important;
+  backdrop-filter: blur(4px) !important;
+  -webkit-backdrop-filter: blur(4px) !important;
+  pointer-events: auto !important;
+  touch-action: manipulation !important;
+  transition: background-color 0.2s ease, transform 0.2s ease !important;
+  outline: none !important;
+  -webkit-tap-highlight-color: transparent !important;
+}
+
+#zsiq_chat_wrap.chat-iframe-open .digiolic-chat-close-btn {
+  display: flex !important;
+}
+
+#zsiq_chat_wrap .digiolic-chat-close-btn:hover {
+  background: rgba(255, 255, 255, 0.28) !important;
+  transform: scale(1.06) !important;
+}
+
+#zsiq_chat_wrap .digiolic-chat-close-btn:active {
+  transform: scale(0.94) !important;
 }
 
 /* Hide floating launcher when cinematic menu overlay is open */
@@ -1743,6 +1789,18 @@ body.cinematic-menu-open #zsiq_float {
     right: 16px !important;
     z-index: 2147483645 !important;
     pointer-events: auto !important;
+  }
+
+  body:has(#zsiq_chat_wrap.chat-iframe-open) #zsiq_float,
+  #zsiq_chat_wrap.chat-iframe-open ~ #zsiq_float {
+    display: none !important;
+  }
+
+  #zsiq_chat_wrap .digiolic-chat-close-btn {
+    top: 13px !important;
+    right: 13px !important;
+    width: 34px !important;
+    height: 34px !important;
   }
 }
 
